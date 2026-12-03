@@ -1,7 +1,12 @@
-<?php
+<!--Nama: Nayla Afifah Aprilia
+Kelas: TI 2D
+NIM: 250302118 -->
 
+<?php
 $status = isset($_GET["status"]) ? $_GET["status"] : "";
+$pesan = isset($_GET["pesan"]) ? $_GET["pesan"] : "";
 ?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -24,16 +29,17 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
             font-weight: bold;
         }
 
-        input, select, textarea {
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
             width: 320px;
-            padding: 7px;
-            margin-top: 5px;
+            padding: 6px;
         }
 
         button {
             margin-top: 16px;
-            padding: 9px 20px;
-            cursor: pointer;
+            padding: 8px 20px;
         }
 
         .sukses {
@@ -42,39 +48,58 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
             padding: 10px;
             width: 320px;
         }
+
+        .gagal {
+            background: #ffebee;
+            border-left: 5px solid #c62828;
+            padding: 10px;
+            width: 320px;
+        }
     </style>
 </head>
 
 <body>
 
-    <h1>Pendaftaran Anggota Perpustakaan Kampus</h1>
+    <h1>Pendaftaran Anggota Perpustakaan</h1>
 
-    <?php if ($status === "sukses") { ?>
+    <?php if ($status === "berhasil") { ?>
         <p class="sukses">
-            Data anggota berhasil disimpan.
+            Pendaftaran anggota berhasil disimpan.
+        </p>
+    <?php } ?>
+
+    <?php if ($status === "gagal") { ?>
+        <p class="gagal">
+            <?php echo htmlspecialchars($pesan, ENT_QUOTES, "UTF-8"); ?>
         </p>
     <?php } ?>
 
     <form action="proses_anggota.php" method="post">
 
         <label for="no_anggota">Nomor Anggota</label>
-        <input type="text" id="no_anggota" name="no_anggota">
+        <input type="text" id="no_anggota"
+               name="no_anggota" maxlength="15">
 
         <label for="nama_lengkap">Nama Lengkap</label>
-        <input type="text" id="nama_lengkap" name="nama_lengkap">
+        <input type="text" id="nama_lengkap"
+               name="nama_lengkap" maxlength="100">
 
         <label for="email">Email</label>
-        <input type="text" id="email" name="email">
+        <input type="text" id="email"
+               name="email" maxlength="100">
 
         <label for="no_hp">Nomor HP</label>
-        <input type="text" id="no_hp" name="no_hp">
+        <input type="text" id="no_hp"
+               name="no_hp" maxlength="13">
 
         <label for="jenis_anggota">Jenis Anggota</label>
         <select id="jenis_anggota" name="jenis_anggota">
             <option value="">-- Pilih Jenis Anggota --</option>
             <option value="Mahasiswa">Mahasiswa</option>
             <option value="Dosen">Dosen</option>
-            <option value="Tenaga Kependidikan">Tenaga Kependidikan</option>
+            <option value="Tenaga Kependidikan">
+                Tenaga Kependidikan
+            </option>
         </select>
 
         <label for="alamat">Alamat</label>

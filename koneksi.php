@@ -1,4 +1,9 @@
+<!--Nama: Nayla Afifah Aprilia
+Kelas: TI 2D
+NIM: 250302118 -->
+
 <?php
+// Menghubungkan PHP dengan database MySQL
 
 mysqli_report(MYSQLI_REPORT_OFF);
 
@@ -7,8 +12,17 @@ $username = "root";
 $password = "";
 $database = "db_perpustakaan10";
 
-$koneksi = mysqli_connect($host, $username, $password, $database);
+// Membuat koneksi ke database
+$koneksi = mysqli_connect(
+    $host,
+    $username,
+    $password,
+    $database
+);
 
-if(!$koneksi) {
-    die("koneksi gagal: " . htmlspecialchars(mysqli_connect_erroe()));
+// Memeriksa kesalahan koneksi
+if (!$koneksi) {
+    die("Koneksi gagal: " . mysqli_connect_error());
 }
+mysqli_set_charset($koneksi, "utf8mb4");
+?>
